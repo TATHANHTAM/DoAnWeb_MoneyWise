@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#1d4ed8" />
+    <title>Ngoại tuyến — MoneyWise</title>
+    <style>
+      :root {
+        --primary: #1d4ed8;
+        --grad: linear-gradient(135deg, #1d4ed8 0%, #0369a1 52%, #0f766e 100%);
+        --bg: #fffdf7;
+        --card: rgba(255, 255, 255, 0.96);
+        --border: #dbe4f0;
+        --text: #0f172a;
+        --muted: #475569;
+        --input-bg: #ffffff;
+        --result-bg: linear-gradient(135deg, #dbeafe 0%, #ccfbf1 55%, #fef3c7 100%);
+        --result-border: #93c5fd;
+        --result-label: #1e3a8a;
+        --ok: #047857;
+        --warn: #b45309;
+        --orange: #c2410c;
+        --danger: #dc2626;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --primary: #3b82f6;
+          --bg: #0b1120;
+          --card: rgba(19, 28, 49, 0.96);
+          --border: #2a3954;
+          --text: #f1f5f9;
+          --muted: #94a3b8;
+          --input-bg: #0f172a;
+          --result-bg: linear-gradient(135deg, rgba(29,78,216,0.22) 0%, rgba(13,148,136,0.2) 55%, rgba(217,119,6,0.18) 100%);
+          --result-border: #334155;
+          --result-label: #7dd3fc;
+          --ok: #34d399;
+          --warn: #fbbf24;
+          --orange: #fb923c;
+          --danger: #f87171;
+        }
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        background-color: var(--bg);
+        background-image:
+          radial-gradient(at 0% 0%, rgba(29, 78, 216, 0.14) 0px, transparent 50%),
+          radial-gradient(at 100% 0%, rgba(13, 148, 136, 0.13) 0px, transparent 48%),
+          radial-gradient(at 100% 100%, rgba(245, 158, 11, 0.13) 0px, transparent 50%),
+          radial-gradient(at 0% 100%, rgba(234, 88, 12, 0.10) 0px, transparent 46%);
+        color: var(--text);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+      }
+      .card {
+        width: 100%;
+        max-width: 460px;
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 18px 40px -12px rgba(29, 78, 216, 0.24);
+      }
+      .card-banner {
+        background: var(--grad);
+        color: #fff;
+        padding: 20px 24px 18px;
+      }
+      .card-body {
+        padding: 22px 24px 24px;
+      }
+      .badge {
+        display: inline-block;
+        padding: 4px 10px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 700;
+        background: rgba(255, 255, 255, 0.18);
+        color: #fef3c7;
+        border: 1px solid rgba(255, 255, 255, 0.35);
+      }
+      h1 {
+        margin: 10px 0 4px;
+        font-size: 21px;
+        line-height: 1.3;
+        color: #fff;
+      }
+      p.sub {
+        margin: 0;
+        font-size: 13.5px;
+        color: rgba(255, 255, 255, 0.9);
+        line-height: 1.5;
+      }
+      label {
+        display: block;
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 6px;
+        color: var(--text);
+      }
+      input {
+        width: 100%;
+        min-height: 44px;
+        padding: 10px 12px;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        font-size: 15px;
+        font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+        margin-bottom: 14px;
+        background: var(--input-bg);
+        color: var(--text);
+      }
+      input:focus {
+        outline: 2px solid var(--primary);
+        outline-offset: 1px;
+      }
+      .result {
+        border-radius: 14px;
+        background: var(--result-bg);
+        border: 1px solid var(--result-border);
+        padding: 16px;
+        margin: 8px 0 18px;
+      }
+      .result-label {
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--result-label);
+      }
+      .result-value {
+        margin-top: 4px;
+        font-size: 26px;
+        font-weight: 800;
+        color: var(--text);
+        font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      }
+      .result-status {
+        margin-top: 4px;
+        font-size: 13px;
+        font-weight: 700;
+      }
+      .actions {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      button, a.btn {
+        flex: 1;
+        min-height: 44px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 12px;
+        font-size: 14px;
+        font-weight: 700;
+        text-decoration: none;
+        cursor: pointer;
+        border: none;
+        padding: 10px 16px;
+      }
+      .btn-primary {
+        background: var(--grad);
+        color: #fff;
+        box-shadow: 0 6px 18px -4px rgba(29, 78, 216, 0.42);
+      }
+      .btn-secondary {
+        background: var(--input-bg);
+        color: var(--text);
+        border: 1px solid var(--border);
+      }
+      .note {
+        margin-top: 14px;
+        font-size: 12px;
+        color: var(--muted);
+      }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <div class="card-banner">
+        <span class="badge">Đang ngoại tuyến</span>
+        <h1>Công cụ tính ngân sách còn lại</h1>
+        <p class="sub">
+          Không có kết nối mạng. Bạn vẫn có thể tính nhanh số tiền còn lại ngay tại đây. Dữ liệu
+          không được lưu và không thể ghi giao dịch khi ngoại tuyến.
+        </p>
+      </div>
+      <div class="card-body">
+        <label for="limit">Hạn mức ngân sách (VND)</label>
+        <input id="limit" type="number" inputmode="numeric" min="0" step="1000" value="100000" />
+
+        <label for="spent">Số tiền đã chi (VND)</label>
+        <input id="spent" type="number" inputmode="numeric" min="0" step="1000" value="80000" />
+
+        <div class="result" aria-live="polite">
+          <div class="result-label">Ngân sách còn lại</div>
+          <div id="remaining" class="result-value">20.000 đ</div>
+          <div id="status" class="result-status" style="color: #b45309">Cảnh báo 80% hạn mức</div>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="btn-secondary" id="calc-btn">Tính lại</button>
+          <a href="/dashboard" class="btn btn-primary" id="retry-link">Về Dashboard</a>
+        </div>
+        <p class="note">Khi có mạng trở lại, nhấn “Về Dashboard” để đồng bộ số liệu mới nhất.</p>
+      </div>
+    </main>
+
+    <script>
+      (function () {
+        var limitEl = document.getElementById('limit');
+        var spentEl = document.getElementById('spent');
+        var remainingEl = document.getElementById('remaining');
+        var statusEl = document.getElementById('status');
+        var calcBtn = document.getElementById('calc-btn');
+
+        function formatVnd(n) {
+          return new Intl.NumberFormat('vi-VN').format(Math.round(n)) + ' đ';
+        }
+
+        function compute() {
+          var limit = Math.max(0, Number(limitEl.value || 0));
+          var spent = Math.max(0, Number(spentEl.value || 0));
+          var remaining = limit - spent;
+          remainingEl.textContent = formatVnd(remaining);
+
+          if (limit <= 0) {
+            statusEl.textContent = 'Nhập hạn mức lớn hơn 0';
+            statusEl.style.color = 'var(--muted)';
+            return;
+          }
+
+          var percent = Math.round((spent / limit) * 100);
+          if (spent > limit) {
+            statusEl.textContent = 'Vượt hạn mức (' + percent + '%)';
+            statusEl.style.color = 'var(--danger)';
+          } else if (spent === limit) {
+            statusEl.textContent = 'Đạt 100% hạn mức';
+            statusEl.style.color = 'var(--orange)';
+          } else if (spent * 100 >= limit * 80) {
+            statusEl.textContent = 'Cảnh báo ' + percent + '% hạn mức';
+            statusEl.style.color = 'var(--warn)';
+          } else {
+            statusEl.textContent = 'Trong giới hạn an toàn (' + percent + '%)';
+            statusEl.style.color = 'var(--ok)';
+          }
+        }
+
+        limitEl.addEventListener('input', compute);
+        spentEl.addEventListener('input', compute);
+        calcBtn.addEventListener('click', compute);
+        compute();
+      })();
+    </script>
+  </body>
+</html>
