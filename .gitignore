@@ -1,0 +1,26 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Dependencies
+node_modules/
+
+# Build & test outputs
+dist/
+.next/
+out/
+coverage/
+*.tsbuildinfo
+/client/next-env.d.ts
+
+# Logs & OS files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# Internal handover notes & raw report media (keep outside public repo history)
+SYNC_RESULT.md
+/MONEYWISE_AI_HANDOFF.md
+report/
